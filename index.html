@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>Physik-Training Klasse 7: Elektrostatik und Stromkreis</title>
+<meta name="claude:search" content="Interaktives Lern-Quiz Physik Klasse 7 zu Elektrostatik und Stromkreisen. Fünf Runden mit Multiple Choice, Lückentext, Reihenfolge und Schaltplänen als Zeichnung (Lampe leuchtet ja oder nein), dazu eine Probearbeit mit Musterlösungen. Ruhiges Kartenlayout mit Hell- und Dunkelmodus.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: one reading column; a sticky tab strip switches between five quizzes; each question is a bordered "Pergamentkarte" only where it needs to stand apart. */
+:root{
+  --bg:#f3f5f6; --surface:#ffffff; --ink:#1d2730; --muted:#5b6872; --line:#d5dde2;
+  --accent:#2b4c8c; --accent-soft:#e3eaf7; --gold:#a4741c;
+  --ok:#2f7a45; --ok-soft:#e2f2e6; --bad:#b23a32; --bad-soft:#f8e3e1;
+  --display:"Vollkorn", Georgia, "Times New Roman", serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131a20; --surface:#1b242c; --ink:#e4eaee; --muted:#9aa8b2; --line:#2e3a44;
+  --accent:#8eaee8; --accent-soft:#22324d; --gold:#e0b45a;
+  --ok:#6cc58a; --ok-soft:#1d3426; --bad:#ee8a82; --bad-soft:#3d2120; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131a20; --surface:#1b242c; --ink:#e4eaee; --muted:#9aa8b2; --line:#2e3a44;
+  --accent:#8eaee8; --accent-soft:#22324d; --gold:#e0b45a;
+  --ok:#6cc58a; --ok-soft:#1d3426; --bad:#ee8a82; --bad-soft:#3d2120; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2rem}
+h2{font-size:1.5rem;margin-bottom:.4rem}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.lead{color:var(--muted);margin:.5rem 0 0}
+header{display:grid;gap:.25rem;margin-bottom:1.2rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;margin-bottom:1.4rem}
+nav button{flex:0 0 auto;font:600 .92rem var(--body);padding:.45rem .8rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+nav button .s{font-variant-numeric:tabular-nums;opacity:.8;font-weight:400;margin-left:.3rem}
+.intro{color:var(--muted);margin:0 0 1.2rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.q .num{font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.q .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-left:.4rem}
+.q p.qt{margin:.25rem 0 .7rem;font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:.6rem;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.55rem .75rem;cursor:pointer;width:100%}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{font-weight:700;color:var(--muted);min-width:1.2rem}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:.7rem}
+.btn{font:600 .95rem var(--body);padding:.5rem .95rem;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem}
+input[type=text]{min-width:0;flex:1 1 200px}
+textarea{width:100%;min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fb{margin-top:.7rem;padding:.6rem .8rem;border-radius:8px;font-size:.95rem}
+.fb.ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.fb.no{background:var(--bad-soft);border-left:4px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:4px solid var(--accent)}
+.fb b.v{display:block;margin-bottom:.15rem}
+.order-item{display:flex;gap:.6rem;align-items:center;padding:.35rem 0}
+.order-item select{flex:0 0 auto}
+.score{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:1.6rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:baseline}
+.score .big{font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.score .hint{color:var(--muted);font-size:.92rem;flex-basis:100%}
+.model{white-space:normal}
+.model ul{margin:.3rem 0 .2rem;padding-left:1.2rem}
+.grade{font-size:.9rem;color:var(--muted);margin-top:.4rem}
+.selfrate{display:flex;gap:6px;flex-wrap:wrap;margin-top:.6rem}
+.selfrate button{font:600 .85rem var(--body);padding:.35rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.selfrate button.on{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+footer{color:var(--muted);font-size:.88rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion:no-preference){.fb{animation:pop .18s ease-out}@keyframes pop{from{transform:translateY(-3px);opacity:.4}}}
+
+.fig{margin:.2rem 0 .8rem;display:flex;justify-content:center}
+.fig svg{width:100%;max-width:340px;height:auto}
+.model .fig svg{max-width:300px}
+svg.circ{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+svg.circ .gap{fill:var(--surface);stroke:none}
+.fb svg.circ .gap,.fb svg.circ .bg{fill:var(--accent-soft)}
+svg.circ .bg{fill:var(--surface)}
+svg.circ .dot{fill:var(--ink);stroke:none}
+svg.circ .iso{fill:var(--muted);stroke:var(--ink)}
+svg.circ .dash{stroke-dasharray:5 5;stroke:var(--muted)}
+svg.circ .pro{fill:var(--bad-soft);stroke:var(--bad)}
+svg.circ .neu{fill:var(--bg);stroke:var(--muted)}
+svg.circ .ele{fill:var(--accent-soft);stroke:var(--accent)}
+svg.circ text{stroke:none;fill:var(--ink);font-family:var(--body)}
+svg.circ .lbl{font-size:12px;font-weight:600}
+svg.circ .let{font-size:15px;font-weight:700;fill:var(--accent)}
+svg.circ .pm{font-size:17px;font-weight:700}
+svg.circ .sym{font-size:14px;font-weight:700}
+svg.circ .pc{font-size:11px;font-weight:700}
+svg.circ .slot{font-size:10px;fill:var(--muted)}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:100%}
+.trio figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--surface)}
+.trio figcaption{text-align:center;font:700 1rem var(--body);color:var(--accent)}
+.trio svg{max-width:none}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.slots label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);font-weight:600}
+.slots select{font-size:16px}
+</style>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Physik · Klasse 7 · Klassenarbeit</span>
+    <h1>Elektrostatik und Elektrizitätslehre</h1>
+    <p class="lead">Fünf Runden zur Checkliste von Herrn Fenske: Ladung und Atommodell, Elektroskop und Influenz, Stromkreis und Schaltpläne (Lampe leuchtet ja/nein), Leiter, Wasserkreislauf und Wirkungen des Stroms, und zum Schluss eine Probearbeit mit offenen Aufgaben. Antworten werden sofort geprüft, jede Antwort hat eine Erklärung. Aufgaben mit „1,3“ sind die schwereren.</p>
+  </header>
+  <nav id="tabs" role="tablist"></nav>
+  <main id="panel"></main>
+  <div id="score"></div>
+  <footer>
+    Grundlage: Checkliste zur Physikarbeit (Elektrostatik: Ladung, Ladungsarten, Anziehung/Abstoßung und Zeichnen von Ladungen, Atommodell, Elektronenmangel/-überschuss, Elektroskop, Influenz; Elektrizitätslehre: einfacher Stromkreis, offen/geschlossen, Schaltsymbole und Regeln, Leiter und Isolatoren, warum Leiter leiten, Wasserkreislauf, Schaltpläne lesen, Wirkungen des Stroms). Heft, Arbeitsblätter oder Buchseiten lagen nicht vor; der Stoff folgt dem üblichen Lehrplan Physik Klasse 7 am Gymnasium. Schaltsymbole nach deutscher Norm (Batterie: langer Strich = Pluspol).<br>
+    Notenhinweis: Die Prozent-Einschätzung ist nur eine grobe Orientierung, keine offizielle Notentabelle.
+  </footer>
+</div>
+
+<script>
+/* ---------- SVG-Bausteine für Schaltpläne und Skizzen ---------- */
+const LN=(x1,y1,x2,y2,extra="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${extra}/>`;
+const GAP=(cx,cy,w,h=8)=>`<rect class="gap" x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}"/>`;
+const TX=(x,y,t,cls="lbl",anchor="middle")=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${t}</text>`;
+const DOT=(x,y)=>`<circle class="dot" cx="${x}" cy="${y}" r="3.5"/>`;
+/* Spannungsquelle (Batterie): langer Strich = Pluspol, kurzer dicker Strich = Minuspol */
+const BAT=(cx,cy)=>GAP(cx,cy,10)+LN(cx-5,cy-15,cx-5,cy+15)+LN(cx+5,cy-8,cx+5,cy+8,'stroke-width="5"')+TX(cx-15,cy-14,"+","pm")+TX(cx+15,cy-14,"−","pm");
+const LAMP=(cx,cy,l="")=>{const d=7.8;return `<circle class="bg" cx="${cx}" cy="${cy}" r="11"/>`+LN(cx-d,cy-d,cx+d,cy+d)+LN(cx-d,cy+d,cx+d,cy-d)+(l?TX(cx,cy-17,l):"")};
+const MOT=(cx,cy,l="")=>`<circle class="bg" cx="${cx}" cy="${cy}" r="12"/>`+TX(cx,cy+5,"M","sym")+(l?TX(cx,cy-18,l):"");
+const SW=(cx,cy,closed,l="")=>GAP(cx,cy,28)+`<circle class="bg" cx="${cx-13}" cy="${cy}" r="2.6"/><circle class="bg" cx="${cx+13}" cy="${cy}" r="2.6"/>`+(closed?LN(cx-13,cy,cx+13,cy):LN(cx-13,cy,cx+10,cy-14))+(l?TX(cx,cy-18,l):"");
+const SVG=(inner,w=260,h=150,label="Schaltplan")=>`<svg class="circ" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>`;
+/* Reihenschaltung: Rechteck, Batterie unten, Bauteile oben */
+const SERIES=(top,extra="")=>SVG(`<rect class="wire" x="30" y="30" width="200" height="95"/>`+extra+BAT(130,125)+top);
+/* Parallelschaltung: Zweig oben (y=30) und Mitte (y=80), Batterie unten (y=130) */
+const PAR=(top,mid,bottom="")=>SVG(LN(30,30,230,30)+LN(30,80,230,80)+LN(30,130,230,130)+LN(30,30,30,130)+LN(230,30,230,130)+DOT(30,80)+DOT(230,80)+top+mid+BAT(90,130)+bottom,260,160);
+const SYM=(inner)=>SVG(LN(10,30,110,30)+inner,120,60,"Schaltsymbol");
+
+const C1=SERIES(SW(85,30,true,"S")+LAMP(175,30,"L"));
+const C2=SERIES(SW(85,30,false,"S")+LAMP(175,30,"L"));
+const C_UND=SERIES(SW(70,30,true,"S1")+SW(130,30,false,"S2")+LAMP(190,30,"L"));
+const C_ODER=SVG(LN(60,30,150,30)+LN(60,70,150,70)+LN(60,30,60,70)+LN(150,30,150,70)+DOT(60,70)+DOT(150,70)+LN(30,70,60,70)+LN(150,70,230,70)+LN(30,70,30,130)+LN(230,70,230,130)+LN(30,130,230,130)+SW(105,30,false,"S1")+SW(105,70,true,"S2")+LAMP(195,70,"L")+BAT(130,130),260,160);
+const C_PAR1=PAR(LAMP(160,30,"L1"),SW(90,80,false,"S")+LAMP(170,80,"L2"));
+const C_PAR2=PAR(LAMP(130,30,"L1"),LAMP(130,80,"L2"),SW(170,130,false,"S"));
+const C_KURZ=SERIES(LAMP(130,30,"L"),LN(90,30,90,70)+LN(90,70,170,70)+LN(170,70,170,30)+DOT(90,30)+DOT(170,30));
+const C_SWPAR=SERIES(LAMP(130,30,"L"),LN(90,30,90,72)+LN(90,72,170,72)+LN(170,72,170,30)+DOT(90,30)+DOT(170,30)+SW(130,72,false,"S"));
+const C_REIHE2=SERIES(SW(70,30,true,"S")+LAMP(130,30,"L1")+LAMP(190,30,"L2"));
+const C_MOTOR=PAR(SW(80,30,true,"S1")+LAMP(170,30,"L"),SW(80,80,false,"S2")+MOT(170,80));
+
+/* Elektroskop mit Buchstaben */
+const ESKOP=SVG(`<circle class="wire" cx="130" cy="120" r="62"/>`+`<rect class="bg" x="85" y="12" width="90" height="9" rx="2"/>`+LN(130,21,130,170,'stroke-width="3"')+`<rect class="iso" x="119" y="50" width="22" height="16" rx="2"/>`+LN(112,150,148,92,'stroke-width="3"')+DOT(130,121)+
+  TX(192,20,"A","let")+LN(178,16,186,16)+TX(190,62,"B","let")+LN(143,58,182,58)+TX(110,96,"C","let")+LN(128,92,116,92)+TX(170,100,"D","let")+LN(150,94,162,96)+TX(212,160,"E","let")+LN(182,153,204,157),260,195,"Elektroskop mit beschrifteten Teilen A bis E");
+
+/* Zwei Kugeln an Fäden, die sich abstoßen */
+const BALLS=SVG(LN(20,10,240,10,'stroke-width="3"')+LN(120,10,80,110)+LN(140,10,180,110)+`<circle class="bg" cx="80" cy="120" r="14"/><circle class="bg" cx="180" cy="120" r="14"/>`+TX(80,125,"A","sym")+TX(180,125,"B","sym"),260,145,"Zwei Kugeln an Fäden, die auseinander hängen");
+
+/* Atom: 3 Protonen, 4 Neutronen, 2 Elektronen */
+const ATOM=SVG(`<circle class="wire dash" cx="130" cy="80" r="62"/>`+[[-15,-8,"+"],[0,-14,"n"],[15,-8,"+"],[-15,9,"n"],[0,3,"+"],[15,9,"n"],[0,20,"n"]].map(([x,y,t])=>`<circle class="${t==="+"?"pro":"neu"}" cx="${130+x}" cy="${80+y}" r="8"/>`+TX(130+x,84+y,t,"pc")).join("")+
+  [[130,18],[130,142]].map(([x,y])=>`<circle class="ele" cx="${x}" cy="${y}" r="9"/>`+TX(x,y+5,"−","pc")).join("")+TX(240,30,"Hülle","lbl","end")+TX(240,86,"Kern","lbl","end"),260,160,"Atommodell mit 3 Protonen, 4 Neutronen und 2 Elektronen");
+
+/* Influenz: negativ geladener Stab links, Metallkugel rechts – absichtlich FALSCH gezeichnet */
+const INFL_FALSCH=SVG(`<rect class="bg" x="10" y="58" width="80" height="24" rx="4"/>`+["−","−","−","−"].map((t,k)=>TX(24+k*18,76,t,"pm")).join("")+TX(50,104,"Stab (negativ)","lbl")+
+  `<circle class="bg" cx="180" cy="70" r="45"/>`+[[150,55,"−"],[146,75,"−"],[152,95,"−"],[210,55,"+"],[214,75,"+"],[208,95,"+"]].map(([x,y,t])=>TX(x,y+5,t,"pm")).join("")+TX(180,135,"Metallkugel","lbl"),260,145,"Influenz-Skizze zum Überprüfen");
+
+/* Musterlösungs-Skizzen */
+const INFL_RICHTIG=SVG(`<rect class="bg" x="10" y="58" width="80" height="24" rx="4"/>`+["−","−","−","−"].map((t,k)=>TX(24+k*18,76,t,"pm")).join("")+TX(50,104,"Stab (negativ)","lbl")+
+  `<circle class="bg" cx="180" cy="70" r="45"/>`+[[150,55,"+"],[146,75,"+"],[152,95,"+"],[210,55,"−"],[214,75,"−"],[208,95,"−"]].map(([x,y,t])=>TX(x,y+5,t,"pm")).join("")+TX(180,135,"Metallkugel","lbl"),260,145,"Richtige Influenz-Skizze");
+const C_LOES=PAR(SW(80,30,true,"S1")+LAMP(170,30,"L1"),SW(80,80,true,"S2")+LAMP(170,80,"L2"));
+
+/* Drei Schaltpläne nebeneinander */
+const TRIO=(arr)=>`<div class="trio">${arr.map(([l,svg])=>`<figure>${svg}<figcaption>${l}</figcaption></figure>`).join("")}</div>`;
+const T1A=SERIES(SW(85,30,false,"S")+LAMP(175,30,"L"));
+const T1B=C_KURZ;
+const T1C=SERIES(SW(85,30,true,"S")+LAMP(175,30,"L"));
+const T2A=SERIES(SW(85,30,true,"S")+LAMP(175,30,"L"),GAP(230,80,12,7));
+const T2B=SERIES(LAMP(85,30,"L")+SW(175,30,true,"S"));
+const T2C=PAR(LAMP(130,30,"L"),SW(130,80,true,"S"));
+/* Baukasten: 4 Plätze im Stromkreis */
+const SLOTS=[[85,30],[175,30],[85,125],[175,125]];
+const PARTS=[["W","Leitung"],["B","Batterie"],["La","Lampe"],["M","Motor"],["So","Schalter offen"],["Sg","Schalter geschlossen"]];
+function drawPart(v,x,y){return v==="B"?BAT(x,y):v==="La"?LAMP(x,y):v==="M"?MOT(x,y):v==="So"?SW(x,y,false):v==="Sg"?SW(x,y,true):""}
+function buildSVG(picks){return SVG(`<rect class="wire" x="30" y="30" width="200" height="95"/>`+SLOTS.map(([x,y],k)=>drawPart(picks[k]||"W",x,y)+TX(x,y<80?12:150,"Platz "+(k+1),"slot")).join(""),260,158,"Dein Stromkreis")}
+const cnt=(p,v)=>SLOTS.filter((_,k)=>(p[k]||"W")===v).length;
+
+/* ---------- Aufgaben ---------- */
+const QUIZZES = [
+{ id:"ladung", title:"1 · Ladung & Atom", short:"Ladung",
+  intro:"Checkliste: Was ist eine Ladung? Welche Ladungen gibt es? Wie reagieren Ladungen miteinander (und wie zeichnet man sie)? Atommodell mit Elektronen und Protonen, Elektronenmangel und Elektronenüberschuss. Aufgaben mit „1,3“ sind die schwereren.",
+  rule:"<b>Zwei Ladungsarten:</b> positiv (+) und negativ (−).<br><b>Gleichnamige</b> Ladungen stoßen sich ab (+ und +, − und −). <b>Ungleichnamige</b> ziehen sich an (+ und −).<br><b>Atom:</b> Im Kern sitzen Protonen (+) und Neutronen (neutral), in der Hülle die Elektronen (−). Nur Elektronen können von einem Körper zum anderen wandern.<br><b>Neutral:</b> gleich viele + und −. <b>Elektronenüberschuss</b> = negativ geladen. <b>Elektronenmangel</b> = positiv geladen.",
+  qs:[
+  {t:"mc", q:"Was ist elektrische Ladung?", o:["Eine Eigenschaft von Körpern und Teilchen: Geladene Körper üben Kräfte aufeinander aus (anziehen oder abstoßen).","Ein besonderer Stoff, der in Batterien abgefüllt ist.","Die Geschwindigkeit, mit der sich Elektronen bewegen.","Eine Art Wärme, die beim Reiben entsteht."], a:0, ex:"Ladung ist eine Eigenschaft (wie Masse). Man erkennt sie an den Kräften: Geladene Körper ziehen sich an oder stoßen sich ab. Einheit: Coulomb (C)."},
+  {t:"mc", q:"Welche Ladungsarten gibt es?", o:["Positive und negative Ladung","Positive, negative und neutrale Ladung","Nur negative Ladung","Nord- und Südladung"], a:0, ex:"Es gibt genau zwei Ladungsarten: positiv und negativ. „Neutral“ ist keine dritte Ladungsart, sondern heißt: gleich viele positive und negative Ladungen. Nord/Süd gibt es beim Magnetismus, nicht bei Ladungen."},
+  {t:"mc", q:"Zwei negativ geladene Kugeln werden nah zusammengebracht. Was passiert?", o:["Sie stoßen sich ab.","Sie ziehen sich an.","Nichts, negative Ladungen üben keine Kraft aus.","Sie werden beide positiv."], a:0, ex:"Gleichnamige Ladungen (− und −) stoßen sich ab."},
+  {t:"fill", q:"Merksatz: Ungleichnamige Ladungen ___ sich an.", acc:["ziehen"], ex:"ziehen. Plus und Minus ziehen sich an, gleichnamige Ladungen stoßen sich ab."},
+  {t:"multi", svg:BALLS, q:"Die beiden Kugeln hängen an Fäden und weichen voneinander weg. Welche Ladungen können sie haben? (mehrere richtig)", o:["A positiv, B positiv","A negativ, B negativ","A positiv, B negativ","A neutral, B negativ"], a:[0,1], ex:"Abstoßung gibt es nur bei gleichnamigen Ladungen: beide + oder beide −. Bei + und − würden sie sich anziehen. Auch eine neutrale Kugel wird von einer geladenen angezogen (Influenz, siehe Runde 2), nicht abgestoßen."},
+  {t:"mc", q:"Wie ist ein Atom aufgebaut?", o:["Im Kern Protonen (+) und Neutronen (neutral), in der Hülle Elektronen (−)","Im Kern Elektronen (−), in der Hülle Protonen (+)","Im Kern Protonen (+) und Elektronen (−), in der Hülle Neutronen","Das Atom besteht nur aus Elektronen."], a:0, ex:"Kern: Protonen (positiv) und Neutronen (ungeladen). Hülle: Elektronen (negativ), die um den Kern verteilt sind."},
+  {t:"fill", q:"Die negativ geladenen Teilchen in der Atomhülle heißen ___.", acc:["Elektronen","Elektron","die Elektronen"], ex:"Elektronen. Die positiven Teilchen im Kern heißen Protonen."},
+  {t:"tf", q:"„Beim Reiben eines Luftballons werden Protonen vom Pulli auf den Ballon übertragen.“", a:false, ex:"Falsch. Protonen sitzen fest im Atomkern und bewegen sich nicht. Beim Reiben wandern nur Elektronen aus der Hülle von einem Körper zum anderen."},
+  {t:"tf", q:"„Ein ungeladener (neutraler) Körper enthält überhaupt keine Ladungen.“", a:false, ex:"Falsch. Ein neutraler Körper enthält sehr viele Ladungen, aber gleich viele positive (Protonen) und negative (Elektronen). Sie heben sich in der Wirkung auf."},
+  {t:"mc", q:"Ein Körper hat einen Elektronenüberschuss. Er ist …", o:["negativ geladen","positiv geladen","neutral","magnetisch"], a:0, ex:"Überschuss = zu viele Elektronen. Elektronen sind negativ, also ist der Körper negativ geladen."},
+  {t:"mc", q:"Ein Körper hat einen Elektronenmangel. Er ist …", o:["positiv geladen","negativ geladen","neutral","Er hat zu viele Protonen bekommen."], a:0, ex:"Mangel = Elektronen fehlen. Die Protonen sind gleich geblieben, aber jetzt gibt es mehr + als −, also positiv. (Er hat nicht Protonen bekommen, er hat Elektronen abgegeben!)"},
+  {t:"mc", tag:"1,3", q:"Leo reibt einen Luftballon an seinem Wollpulli. Danach ist der Ballon negativ geladen. Was gilt für den Pulli?", o:["Er ist positiv geladen, weil er Elektronen an den Ballon abgegeben hat (Elektronenmangel).","Er ist auch negativ geladen, weil beide gerieben wurden.","Er bleibt neutral, nur der Ballon wird geladen.","Er ist positiv, weil er Protonen vom Ballon bekommen hat."], a:0, ex:"Die Elektronen, die der Ballon zu viel hat, fehlen jetzt dem Pulli. Ballon: Elektronenüberschuss (−). Pulli: Elektronenmangel (+). Ladung entsteht nicht neu, sie wird nur getrennt. Deshalb ziehen sich Ballon und Pulli danach an."},
+  {t:"mc", tag:"1,3", svg:ATOM, q:"Das Bild zeigt ein Teilchen mit 3 Protonen (+), 4 Neutronen (n) und 2 Elektronen (−). Wie ist es geladen?", o:["Positiv, weil ein Elektron fehlt (Elektronenmangel)","Negativ, weil es mehr Neutronen als Protonen hat","Neutral, weil Kern und Hülle sich ausgleichen","Negativ, weil Elektronen in der Hülle sind"], a:0, ex:"Zähle nur Protonen und Elektronen: 3 × (+) und 2 × (−). Es fehlt ein Elektron, also überwiegt + → positiv geladen. Neutronen sind ungeladen und zählen nicht mit."},
+  {t:"mc", tag:"1,3", q:"Du sollst einen negativ geladenen Körper zeichnen. Du hast schon 6 Pluszeichen eingezeichnet. Wie viele Minuszeichen gehören dazu?", o:["Mehr als 6, z. B. 8","Genau 6","Weniger als 6, z. B. 4","Gar keine, ein negativer Körper hat nur Minus."], a:0, ex:"Negativ = Elektronenüberschuss = mehr − als +. Genau 6 wäre neutral, weniger als 6 wäre positiv. Ein Körper hat immer beide Ladungsarten, deshalb zeichnet man + und − ein, nur in unterschiedlicher Anzahl."},
+  {t:"mc", tag:"1,3", q:"Warum können beim Laden durch Reibung nur Elektronen den Körper wechseln, aber keine Protonen?", o:["Die Protonen sind fest im Atomkern gebunden, die Elektronen sitzen außen in der Hülle und lassen sich ablösen.","Protonen sind zu klein, um zu wandern.","Protonen sind ungeladen.","Elektronen sind schwerer und rollen deshalb leichter."], a:0, ex:"Die Elektronen sind außen in der Atomhülle und können abgestreift werden. Die Protonen stecken im Kern, mitten im Atom, und bleiben, wo sie sind. Deshalb erklärt man jede Aufladung mit Elektronen."},
+  ]},
+{ id:"eskop", title:"2 · Elektroskop & Influenz", short:"Elektroskop",
+  intro:"Checkliste: Das Elektroskop (Funktion und Erklärung) und die Influenz erklären. Hier geht es ums Begründen mit Elektronen, also genau das, was in der Arbeit für eine 1,3 zählt.",
+  rule:"<b>Elektroskop:</b> zeigt an, ob ein Körper geladen ist und wie stark (großer Ausschlag = viel Ladung). Es zeigt NICHT, ob die Ladung + oder − ist.<br><b>Erklärung:</b> Ladung verteilt sich auf Metallstab und Zeiger. Beide sind gleichnamig geladen → sie stoßen sich ab → Zeiger schlägt aus.<br><b>Influenz:</b> Ein geladener Körper wird einem Leiter genähert, OHNE ihn zu berühren. Die Elektronen im Leiter verschieben sich: Die nahe Seite wird entgegengesetzt geladen, die ferne Seite gleichnamig. Insgesamt bleibt der Leiter neutral. Stab weg → alles wieder gleichmäßig verteilt.",
+  qs:[
+  {t:"mc", svg:ESKOP, q:"Welches Teil ist mit B gekennzeichnet?", o:["Die Isolierung (Halterung aus Kunststoff)","Der Metallteller","Der Zeiger","Das Gehäuse"], a:0, ex:"A = Teller (Metall), B = Isolierung, C = Metallstab, D = Zeiger (drehbar gelagert), E = Gehäuse. Der Teller, der Stab und der Zeiger sind aus Metall (Leiter), damit sich die Ladung verteilen kann."},
+  {t:"mc", q:"Wozu benutzt man ein Elektroskop?", o:["Um nachzuweisen, ob ein Körper elektrisch geladen ist und wie stark","Um Strom zu erzeugen","Um zu messen, wie hell eine Lampe leuchtet","Um zu zeigen, ob ein Körper magnetisch ist"], a:0, ex:"Elektroskop = Ladungsnachweisgerät. Je größer der Ausschlag, desto mehr Ladung."},
+  {t:"mc", q:"Warum muss die Halterung (B) aus einem Isolator sein?", o:["Sonst würde die Ladung über das Gehäuse abfließen und der Zeiger würde nicht ausschlagen.","Damit das Elektroskop leichter ist.","Damit man den Zeiger besser sieht.","Weil Metall zu teuer ist."], a:0, ex:"Die Ladung soll auf Teller, Stab und Zeiger bleiben. Ein Leiter an dieser Stelle würde sie ins Gehäuse und weiter in die Hand oder Erde ableiten."},
+  {t:"order", q:"Ein negativ geladener Kunststoffstab berührt den Teller eines ungeladenen Elektroskops. Bring die Erklärung in die richtige Reihenfolge.", items:["Der negativ geladene Stab berührt den Teller.","Elektronen fließen vom Stab auf das Elektroskop.","Die Elektronen verteilen sich über Teller, Metallstab und Zeiger.","Metallstab und Zeiger sind nun beide negativ geladen.","Gleichnamige Ladungen stoßen sich ab, der Zeiger schlägt aus."], ex:"Der Schlüssel ist der letzte Schritt: Der Zeiger schlägt aus, weil Stab und Zeiger GLEICHNAMIG geladen sind und sich abstoßen."},
+  {t:"tf", q:"„Am Ausschlag des Elektroskops kann man direkt ablesen, ob ein Körper positiv oder negativ geladen ist.“", a:false, ex:"Falsch. Positive und negative Ladung erzeugen denselben Ausschlag, weil sich in beiden Fällen Stab und Zeiger gleichnamig laden. Das Elektroskop zeigt nur, OB und WIE STARK ein Körper geladen ist."},
+  {t:"mc", q:"Ein Elektroskop zeigt einen großen Ausschlag, ein anderes einen kleinen. Was bedeutet das?", o:["Beim großen Ausschlag ist mehr Ladung auf dem Elektroskop.","Beim großen Ausschlag ist die Ladung positiv.","Beim kleinen Ausschlag ist die Ladung negativ.","Beim großen Ausschlag fließt Strom durch das Gehäuse."], a:0, ex:"Mehr Ladung → stärkere Abstoßung zwischen Stab und Zeiger → größerer Ausschlag."},
+  {t:"mc", tag:"1,3", q:"Ein Elektroskop ist negativ geladen, der Zeiger steht schräg. Nun berührt man den Teller mit einem positiv geladenen Stab. Was beobachtet man?", o:["Der Ausschlag wird kleiner, weil sich die Ladungen ausgleichen: Elektronen fließen vom Elektroskop zum Stab.","Der Ausschlag wird größer, weil noch mehr Ladung dazukommt.","Nichts ändert sich.","Der Zeiger dreht sich auf die andere Seite, weil er jetzt positiv ist."], a:0, ex:"Die überschüssigen Elektronen des Elektroskops wandern zum Stab mit Elektronenmangel. Die Ladungen gleichen sich (teilweise) aus, der Ausschlag geht zurück. So kann man mit einer BEKANNTEN Ladung doch die Art einer Ladung bestimmen."},
+  {t:"fill", q:"Die Ladungstrennung in einem Leiter, die nur durch Annähern eines geladenen Körpers (ohne Berührung) entsteht, heißt ___.", acc:["Influenz","die Influenz","Influentz"], ex:"Influenz (lateinisch influere = hineinfließen)."},
+  {t:"order", q:"Ein negativ geladener Stab wird einer ungeladenen Metallkugel genähert, ohne sie zu berühren. Bring die Erklärung der Influenz in die richtige Reihenfolge.", items:["Der negative Stab wird der Kugel genähert.","Die beweglichen Elektronen in der Kugel werden vom Stab abgestoßen.","Sie wandern auf die vom Stab abgewandte Seite der Kugel.","Nahe Seite: Elektronenmangel (+). Ferne Seite: Elektronenüberschuss (−).","Wird der Stab entfernt, verteilen sich die Elektronen wieder gleichmäßig."], ex:"Wichtig für die Arbeit: Es wird keine Ladung übertragen, sie wird nur verschoben. Die Kugel bleibt insgesamt neutral."},
+  {t:"tf", svg:INFL_FALSCH, q:"Links ist ein negativ geladener Stab, rechts eine Metallkugel. „Die Ladungsverteilung in der Kugel ist richtig gezeichnet.“", a:false, ex:"Falsch. Die Elektronen (−) werden vom negativen Stab abgestoßen und wandern nach rechts, weg vom Stab. Richtig: links (nah am Stab) +, rechts (fern) −. Merke: Die nahe Seite ist immer entgegengesetzt geladen."},
+  {t:"mc", tag:"1,3", q:"Man nähert einen negativ geladenen Stab dem Teller eines ungeladenen Elektroskops, ohne ihn zu berühren. Was passiert?", o:["Der Zeiger schlägt aus. Elektronen werden vom Teller in Stab und Zeiger gedrückt. Entfernt man den Stab, geht der Zeiger zurück.","Nichts, weil sich Stab und Teller nicht berühren.","Der Zeiger schlägt aus und bleibt auch nach dem Entfernen des Stabs ausgeschlagen.","Elektronen springen vom Stab auf den Teller."], a:0, ex:"Influenz: Die Elektronen werden nach unten in Metallstab und Zeiger abgestoßen, beide werden negativ und stoßen sich ab. Der Teller hat Elektronenmangel (+). Da nichts übertragen wurde, verteilen sich die Elektronen wieder, sobald der Stab weg ist."},
+  {t:"mc", tag:"1,3", q:"Was ist der Unterschied zwischen Laden durch Berührung und Influenz, wenn man den Stab danach wegnimmt?", o:["Berührung: Der Ausschlag bleibt, weil Ladung übertragen wurde. Influenz: Der Ausschlag verschwindet, weil die Ladung nur verschoben war.","Berührung: Der Ausschlag verschwindet. Influenz: Er bleibt.","Bei beiden bleibt der Ausschlag gleich.","Bei beiden verschwindet der Ausschlag sofort."], a:0, ex:"Bei Berührung wandern Elektronen auf das Elektroskop (oder vom Elektroskop weg); das Elektroskop ist danach selbst geladen. Bei Influenz bleibt die Gesamtladung null, es wird nur umverteilt."},
+  {t:"mc", tag:"1,3", q:"Ein geriebener, negativ geladener Kamm zieht kleine ungeladene Papierschnipsel an. Warum?", o:["Durch Influenz wird die dem Kamm zugewandte Seite der Schnipsel positiv. Diese Seite ist näher, deshalb ist die Anziehung stärker als die Abstoßung.","Der Kamm ist magnetisch.","Das Papier ist schon vorher positiv geladen.","Ungeladene Körper werden immer von allem angezogen."], a:0, ex:"Auch im Papier verschieben sich Ladungen ein Stück: Zugewandte Seite +, abgewandte Seite −. Die Anziehung (nah) überwiegt die Abstoßung (weiter weg). Genauso klebt ein geriebener Ballon an der Wand."},
+  ]},
+{ id:"kreis", title:"3 · Stromkreis & Schaltpläne", short:"Schaltpläne",
+  intro:"Checkliste: Der einfache Stromkreis, offener und geschlossener Stromkreis, Schaltsymbole und Regeln für den Schaltplan, Schaltpläne lesen: Lampe leuchtet ja oder nein. Tipp: Fahre mit dem Finger vom Pluspol durch die Leitungen. Kommst du ohne Lücke über die Lampe zum Minuspol, leuchtet sie.",
+  rule:"<b>Einfacher Stromkreis:</b> Spannungsquelle (Batterie) + Verbraucher (Lampe) + Hin- und Rückleitung, oft mit Schalter.<br><b>Geschlossen:</b> lückenlose leitende Verbindung vom einen Pol über die Lampe zum anderen Pol → Strom fließt. <b>Offen:</b> irgendwo eine Lücke (z. B. offener Schalter) → kein Strom.<br><b>Kurzschluss:</b> Die Pole sind direkt (ohne Verbraucher) verbunden. Der Strom nimmt diesen Weg, die Lampe bleibt aus, Leitungen werden heiß. Gefährlich!<br><b>Regeln für den Schaltplan:</b> Normsymbole, Leitungen als gerade Linien nur waagrecht und senkrecht (Lineal!), möglichst rechteckig, keine Bauteile in die Ecken, Verbindungsstellen mit dickem Punkt.",
+  qs:[
+  {t:"mc", q:"Was gehört mindestens zu einem einfachen Stromkreis?", o:["Eine Spannungsquelle, ein Verbraucher und eine Hin- und Rückleitung","Nur eine Batterie und eine Lampe","Eine Lampe und ein Schalter","Eine Steckdose und ein Kabel"], a:0, ex:"Quelle (z. B. Batterie), Verbraucher (z. B. Lampe) und zwei Leitungen, die einen geschlossenen Kreis bilden. Ein Schalter ist praktisch, aber nicht zwingend nötig."},
+  {t:"mc", q:"Wann ist ein Stromkreis geschlossen?", o:["Wenn es eine lückenlose leitende Verbindung vom einen Pol über den Verbraucher zum anderen Pol gibt","Wenn der Schalter geöffnet ist","Wenn die Batterie voll ist","Wenn die Lampe mit nur einer Leitung an der Batterie hängt"], a:0, ex:"Nur im geschlossenen Kreis können die Elektronen fließen. Eine Lampe braucht immer zwei Anschlüsse, die mit beiden Polen verbunden sind."},
+  {t:"mc", svg:SYM(LAMP(60,30)), q:"Welches Bauteil hat dieses Schaltsymbol?", o:["Lampe","Motor","Schalter","Batterie"], a:0, ex:"Kreis mit Kreuz = Lampe (Glühlampe)."},
+  {t:"mc", svg:SYM(BAT(60,30)), q:"Welches Bauteil hat dieses Schaltsymbol?", o:["Batterie (Spannungsquelle)","Lampe","Geschlossener Schalter","Widerstand"], a:0, ex:"Langer dünner Strich = Pluspol, kurzer dicker Strich = Minuspol."},
+  {t:"mc", svg:SYM(SW(60,30,false)), q:"Welches Bauteil hat dieses Schaltsymbol?", o:["Offener Schalter","Geschlossener Schalter","Lampe","Leitungskreuzung"], a:0, ex:"Der schräge Strich ist die Schaltwippe. Sie ist hochgeklappt, also ist der Schalter offen: Lücke im Kreis, kein Strom."},
+  {t:"mc", svg:SYM(MOT(60,30)), q:"Welches Bauteil hat dieses Schaltsymbol?", o:["Elektromotor","Messgerät","Lampe","Batterie"], a:0, ex:"Kreis mit M = Motor."},
+  {t:"multi", q:"Welche Regeln gelten beim Zeichnen eines Schaltplans? (mehrere richtig)", o:["Leitungen werden als gerade Linien gezeichnet, nur waagrecht oder senkrecht.","Man benutzt die genormten Schaltsymbole.","Verbindungsstellen von Leitungen bekommen einen dicken Punkt.","Bauteile werden nicht in die Ecken gezeichnet.","Bauteile werden möglichst echt aussehend gezeichnet.","Leitungen dürfen schräg verlaufen, wenn es kürzer ist."], a:[0,1,2,3], ex:"Ein Schaltplan ist eine vereinfachte Darstellung: Normsymbole, Lineal, rechte Winkel, Knotenpunkte als Punkt. Wie die Bauteile in echt aussehen, ist egal."},
+  {t:"tf", q:"„Wenn sich zwei Leitungen im Schaltplan kreuzen, ohne dass dort ein Punkt ist, sind sie miteinander verbunden.“", a:false, ex:"Falsch. Nur ein dicker Punkt bedeutet eine leitende Verbindung. Ohne Punkt laufen die Leitungen nur übereinander hinweg."},
+  {t:"mc", svg:C1, q:"Leuchtet die Lampe L?", o:["Ja","Nein"], a:0, ex:"Ja. Der Schalter ist geschlossen. Vom Pluspol geht es ohne Lücke über S und L zum Minuspol."},
+  {t:"mc", svg:C2, q:"Leuchtet die Lampe L?", o:["Nein","Ja"], a:0, ex:"Nein. Der Schalter S ist offen, der Stromkreis ist unterbrochen."},
+  {t:"mc", svg:C_UND, q:"Leuchtet die Lampe L?", o:["Nein","Ja"], a:0, ex:"Nein. S1 und S2 liegen hintereinander (in Reihe). Die Lampe leuchtet nur, wenn S1 UND S2 geschlossen sind (UND-Schaltung). S2 ist offen."},
+  {t:"mc", svg:C_ODER, q:"Leuchtet die Lampe L?", o:["Ja","Nein"], a:0, ex:"Ja. S1 und S2 liegen nebeneinander (parallel). Der Strom kann über S2 fließen, auch wenn S1 offen ist. Es reicht, wenn S1 ODER S2 geschlossen ist (ODER-Schaltung)."},
+  {t:"mc", svg:C_PAR1, q:"Welche Lampen leuchten?", o:["Nur L1","Nur L2","L1 und L2","Keine"], a:0, ex:"L1 und L2 liegen in zwei getrennten Zweigen (Parallelschaltung). Der Zweig von L1 ist geschlossen, also leuchtet L1. Im Zweig von L2 ist der Schalter S offen, also bleibt L2 aus."},
+  {t:"mc", svg:C_PAR2, q:"Welche Lampen leuchten?", o:["Keine","Nur L1","Nur L2","L1 und L2"], a:0, ex:"Der Schalter S sitzt in der Hauptleitung, durch die der Strom für BEIDE Lampen muss. Ist er offen, bleiben beide Lampen aus."},
+  {t:"mc", svg:C_MOTOR, q:"Was ist eingeschaltet?", o:["Nur die Lampe L","Nur der Motor M","Lampe und Motor","Nichts"], a:0, ex:"Zwei getrennte Zweige: Oben S1 (geschlossen) mit Lampe → leuchtet. Unten S2 (offen) mit Motor → läuft nicht. In einer Parallelschaltung kann jedes Gerät einzeln geschaltet werden, wie im Haus."},
+  {t:"mc", tag:"1,3", svg:C_KURZ, q:"Unter der Lampe ist eine zusätzliche Leitung eingebaut. Leuchtet die Lampe L?", o:["Nein, es ist ein Kurzschluss: Der Strom fließt durch die Leitung an der Lampe vorbei.","Ja, die zusätzliche Leitung ändert nichts.","Ja, sogar heller, weil zwei Wege da sind.","Nein, weil der Stromkreis offen ist."], a:0, ex:"Die Leitung überbrückt die Lampe. Der Strom nimmt den Weg ohne Verbraucher, die Lampe bleibt dunkel. Der Kreis ist nicht offen, im Gegenteil: Es fließt ein sehr großer Strom, Batterie und Leitungen werden heiß. Kurzschluss = gefährlich!"},
+  {t:"mc", tag:"1,3", svg:C_SWPAR, q:"Der Schalter S liegt parallel zur Lampe. Leuchtet L? Und was passiert, wenn man S schließt?", o:["L leuchtet. Schließt man S, geht L aus (Kurzschluss über den Schalter).","L leuchtet nicht. Schließt man S, geht L an.","L leuchtet immer, egal wie S steht.","L leuchtet nie, weil ein Schalter nicht parallel liegen darf."], a:0, ex:"S ist offen, also ist der untere Weg gesperrt und der Strom fließt durch die Lampe. Wird S geschlossen, gibt es einen Weg ohne Verbraucher: Kurzschluss, L geht aus."},
+  {t:"mc", tag:"1,3", svg:C_REIHE2, q:"Beide Lampen leuchten. Was passiert, wenn man L1 aus der Fassung dreht?", o:["Beide Lampen gehen aus.","Nur L1 geht aus, L2 leuchtet weiter.","L2 leuchtet heller.","Es gibt einen Kurzschluss."], a:0, ex:"L1 und L2 liegen in Reihe (hintereinander) in einem einzigen Kreis. Fehlt L1, ist der Kreis an dieser Stelle offen und es fließt nirgends mehr Strom. Bei einer Parallelschaltung würde L2 weiterleuchten."},
+  {t:"build", tag:"Zeichnen", q:"Baue (zeichne) selbst einen Stromkreis: Die Lampe soll leuchten und man soll sie mit einem Schalter ausschalten können. Wähle für jeden Platz ein Bauteil. Stell den Schalter zum Schluss auf „geschlossen“.",
+   check:p=>{if(cnt(p,"B")===0)return[false,"Es fehlt die Spannungsquelle (Batterie). Ohne sie fließt kein Strom."];if(cnt(p,"B")>1)return[false,"Nimm genau eine Batterie."];if(cnt(p,"La")!==1)return[false,"Es muss genau eine Lampe im Kreis sein."];if(cnt(p,"So")+cnt(p,"Sg")===0)return[false,"Es fehlt der Schalter, sonst kann man die Lampe nicht ausschalten."];if(cnt(p,"So")>0)return[false,"Ein Schalter ist offen: Der Kreis ist unterbrochen, die Lampe bleibt aus."];if(cnt(p,"M")>0)return[false,"Ein Motor war nicht verlangt."];return[true,"Batterie, Schalter und Lampe liegen in einem geschlossenen Kreis. Öffnet man den Schalter, geht die Lampe aus. Auf Papier: Lineal, nur waagrecht/senkrecht, Bauteile nicht in die Ecken."]}},
+  {t:"build", tag:"Zeichnen · 1,3", q:"Baue eine UND-Schaltung: Ein Motor soll nur laufen, wenn ZWEI Schalter geschlossen sind (wie bei einer Maschine, die man aus Sicherheitsgründen mit beiden Händen starten muss). Stell zum Schluss beide Schalter auf „geschlossen“.",
+   check:p=>{if(cnt(p,"B")!==1)return[false,"Du brauchst genau eine Batterie."];if(cnt(p,"M")!==1)return[false,"Es muss genau ein Motor im Kreis sein."];if(cnt(p,"La")>0)return[false,"Eine Lampe war nicht verlangt."];const sw=cnt(p,"So")+cnt(p,"Sg");if(sw!==2)return[false,"Für eine UND-Schaltung brauchst du genau zwei Schalter in Reihe."];if(cnt(p,"So")>0)return[false,"Fast! Die Schaltung stimmt, aber ein Schalter ist noch offen. Erst wenn beide geschlossen sind, läuft der Motor."];return[true,"Beide Schalter liegen hintereinander (in Reihe). Ist einer offen, ist der ganze Kreis unterbrochen. Der Motor läuft nur bei S1 UND S2 geschlossen."]}},
+  {t:"mc", tag:"Genau hinsehen", svg:TRIO([["A",T1A],["B",T1B],["C",T1C]]), q:"In welchem Stromkreis leuchtet die Lampe?", o:["Nur in C","Nur in A","Nur in B","In B und C"], a:0, ex:"A: Der Schalter ist offen (Wippe hochgeklappt), der Kreis ist unterbrochen. B: Unter der Lampe liegt eine Leitung mit Verbindungspunkten, das ist ein Kurzschluss, der Strom fließt an der Lampe vorbei. C: Schalter geschlossen, kein Kurzschluss, die Lampe leuchtet."},
+  {t:"mc", tag:"Genau hinsehen · 1,3", svg:TRIO([["A",T2A],["B",T2B],["C",T2C]]), q:"In welchem Stromkreis leuchtet die Lampe?", o:["Nur in B","Nur in A","Nur in C","In allen drei"], a:0, ex:"A: Rechts ist die Leitung unterbrochen (kleine Lücke), der Kreis ist offen. B: Schalter geschlossen, die Reihenfolge von Lampe und Schalter ist egal, die Lampe leuchtet. C: Der geschlossene Schalter liegt parallel zur Lampe, ohne Verbraucher in seinem Zweig. Das ist ein Kurzschluss, die Lampe bleibt aus."},
+  ]},
+{ id:"leiter", title:"4 · Leiter, Wasser, Wirkungen", short:"Leiter & Wirkungen",
+  intro:"Checkliste: Leiter und Isolatoren, warum Leiter leiten, der Wasserkreislauf als Vergleich (mit Unterschieden) und die Wirkungen des elektrischen Stroms.",
+  rule:"<b>Leiter:</b> alle Metalle (Kupfer, Silber, Aluminium, Eisen), Graphit (Bleistiftmine), Leitungswasser, Salzwasser, der menschliche Körper. <b>Isolatoren:</b> Kunststoff, Gummi, Glas, Porzellan, trockenes Holz, Luft.<br><b>Warum Metalle leiten:</b> Sie haben frei bewegliche Elektronen (Elektronengas) zwischen den festen Atomrümpfen. In Isolatoren sind alle Elektronen fest an ihre Atome gebunden.<br><b>Wasserkreislauf-Vergleich:</b> Pumpe ↔ Batterie, Rohr ↔ Leitung, Wasserrad ↔ Lampe, Absperrhahn ↔ Schalter, Wasserstrom ↔ elektrischer Strom.<br><b>Wirkungen:</b> Wärme, Licht, magnetische Wirkung, chemische Wirkung, Wirkung auf Lebewesen.",
+  qs:[
+  {t:"multi", q:"Welche Stoffe sind Leiter? (mehrere richtig)", o:["Kupfer","Eisen","Graphit (Bleistiftmine)","Salzwasser","Kunststoff","Glas","Gummi","Trockenes Holz"], a:[0,1,2,3], ex:"Alle Metalle leiten, dazu Graphit und Wasser mit gelösten Salzen. Kunststoff, Glas, Gummi und trockenes Holz sind Isolatoren. Achtung: Graphit ist kein Metall, leitet aber trotzdem."},
+  {t:"mc", q:"Wie kannst du im Versuch prüfen, ob ein Stoff ein Leiter ist?", o:["Ich baue ihn als Lücke in einen Stromkreis mit Lampe ein. Leuchtet die Lampe, ist er ein Leiter.","Ich halte einen Magneten daran.","Ich reibe ihn an einem Pulli.","Ich schaue, ob er glänzt."], a:0, ex:"Prüfstrecke: Der Stoff schließt die Lücke im Stromkreis. Ein Magnet prüft nur Eisen, Nickel und Kobalt. Glänzen ist kein sicheres Zeichen (Graphit glänzt kaum und leitet)."},
+  {t:"tf", q:"„Wasser aus dem Wasserhahn ist ein Isolator.“", a:false, ex:"Falsch. Leitungswasser enthält gelöste Salze und leitet den Strom. Deshalb sind Föhn oder Handy-Ladekabel in der Badewanne lebensgefährlich. Nur ganz reines (destilliertes) Wasser leitet fast nicht."},
+  {t:"mc", q:"Warum leiten Metalle den elektrischen Strom?", o:["Sie enthalten frei bewegliche Elektronen, die sich durch das Metall bewegen können.","Sie enthalten besonders viele Protonen, die wandern können.","Metalle sind schwer und drücken den Strom durch.","Metalle sind immer positiv geladen."], a:0, ex:"Im Metall sind die Atomrümpfe fest angeordnet, aber einige Elektronen jedes Atoms sind frei beweglich (Elektronengas). Liegt eine Spannung an, wandern sie alle in eine Richtung: Das ist der elektrische Strom."},
+  {t:"fill", q:"In Isolatoren gibt es keine frei beweglichen ___.", acc:["Elektronen","Ladungsträger","Ladungen","Elektron"], ex:"Elektronen (allgemein: Ladungsträger). In Isolatoren sind die Elektronen fest an ihre Atome gebunden, deshalb kann kein Strom fließen."},
+  {t:"mc", tag:"1,3", q:"Warum besteht ein Kabel innen aus Kupfer und außen aus Kunststoff?", o:["Kupfer ist ein guter Leiter und führt den Strom. Der Kunststoff isoliert: Er schützt beim Anfassen und verhindert, dass sich Drähte berühren (Kurzschluss).","Kupfer schützt den Kunststoff vor Hitze.","Der Kunststoff leitet den Strom zurück.","Der Kunststoff macht das Kabel nur bunt."], a:0, ex:"Leiter innen, Isolator außen. Beides ist wichtig: Ohne Isolierung würde der Strom über uns oder über das andere Kabel fließen."},
+  {t:"mc", q:"Im Wasserkreislauf-Modell entspricht die Pumpe …", o:["der Batterie (Spannungsquelle)","der Lampe","dem Schalter","der Leitung"], a:0, ex:"Die Pumpe treibt das Wasser an, so wie die Batterie die Elektronen antreibt."},
+  {t:"mc", q:"Im Wasserkreislauf-Modell entspricht das Wasserrad (die Turbine) …", o:["der Lampe (dem Verbraucher)","der Batterie","dem Schalter","den Elektronen"], a:0, ex:"Das Wasserrad wird vom fließenden Wasser angetrieben, die Lampe vom fließenden Strom. Beide nutzen den Strom, verbrauchen das Wasser bzw. die Elektronen aber nicht."},
+  {t:"mc", q:"Im Wasserkreislauf-Modell entspricht der Absperrhahn (das Ventil) …", o:["dem Schalter","der Lampe","der Batterie","der Leitung"], a:0, ex:"Mit beiden kann man den Kreislauf unterbrechen."},
+  {t:"mc", tag:"1,3", q:"Wo hinkt der Vergleich zwischen Absperrhahn und Schalter?", o:["Ist der Hahn offen, fließt Wasser. Ist der Schalter offen, fließt KEIN Strom. Die Wörter „offen“ und „zu“ bedeuten genau das Gegenteil.","Es gibt keinen Unterschied.","Ein Schalter kann nur einmal benutzt werden.","Beim Schalter fließt der Strom langsamer."], a:0, ex:"Hahn offen = Durchfluss. Schalter offen = Lücke = kein Strom. Schalter geschlossen = Strom fließt. Das ist ein beliebter Prüfungsfehler!"},
+  {t:"tf", tag:"1,3", q:"„Wenn man eine Leitung durchschneidet, laufen die Elektronen heraus wie Wasser aus einem kaputten Rohr.“", a:false, ex:"Falsch, das ist ein Unterschied zum Wasserkreislauf. Die Elektronen bleiben im Metall, weil Luft ein Isolator ist. Der Strom hört einfach auf zu fließen."},
+  {t:"multi", tag:"1,3", q:"Was haben Wasserkreislauf und Stromkreis gemeinsam? (mehrere richtig)", o:["Wasser bzw. Elektronen werden nicht verbraucht, sie fließen im Kreis.","Pumpe bzw. Batterie sind der Antrieb.","Der Strom fließt nur, wenn der Kreislauf geschlossen ist.","In beiden Fällen kann man das Fließen mit bloßem Auge sehen.","In beiden Fällen läuft etwas aus, wenn eine Leitung offen ist."], a:[0,1,2], ex:"Gemeinsam: Antrieb, Kreislauf, nichts wird verbraucht, Unterbrechung stoppt den Fluss. Unterschiede: Elektronen sieht man nicht, und aus einer offenen Leitung läuft nichts heraus."},
+  {t:"mc", q:"Welche Wirkung des Stroms nutzt ein Wasserkocher?", o:["Wärmewirkung","Lichtwirkung","Magnetische Wirkung","Chemische Wirkung"], a:0, ex:"Ein Heizdraht wird vom Strom erhitzt. Ebenso: Toaster, Föhn, Bügeleisen, Herdplatte."},
+  {t:"mc", q:"Welche Wirkung des Stroms nutzen Elektromagnet, Klingel und Elektromotor?", o:["Magnetische Wirkung","Wärmewirkung","Chemische Wirkung","Lichtwirkung"], a:0, ex:"Eine stromdurchflossene Spule wird zum Magneten. Darauf beruhen Elektromagnet (Schrottplatz-Kran), Klingel, Motor und Lautsprecher."},
+  {t:"mc", q:"Beim Laden eines Akkus und beim Verchromen von Metall nutzt man …", o:["die chemische Wirkung","die Lichtwirkung","die magnetische Wirkung","die Wirkung auf Lebewesen"], a:0, ex:"Strom kann Stoffe verändern (z. B. Wasser zerlegen, Metall auf einen Gegenstand auftragen, Akku laden)."},
+  {t:"multi", tag:"1,3", q:"Welche Wirkungen treten bei einer eingeschalteten Glühlampe auf? (mehrere richtig)", o:["Lichtwirkung","Wärmewirkung","Chemische Wirkung","Wirkung auf Lebewesen"], a:[0,1], ex:"Der Glühdraht wird so heiß (Wärmewirkung), dass er leuchtet (Lichtwirkung). Deshalb wird eine Glühlampe heiß. LEDs erzeugen Licht mit viel weniger Wärme und sparen daher Energie."},
+  {t:"mc", q:"Ein Weidezaun und ein Herzschrittmacher nutzen …", o:["die Wirkung auf Lebewesen","die chemische Wirkung","die Lichtwirkung","die Wärmewirkung"], a:0, ex:"Strom lässt Muskeln zucken und reizt Nerven. Das kann nützlich sein (Herzschrittmacher, Weidezaun), ist aber auch der Grund, warum Strom aus der Steckdose lebensgefährlich ist."},
+  ]},
+{ id:"probe", title:"5 · Probearbeit", short:"Probearbeit",
+  intro:"Sieben offene Aufgaben wie in der echten Arbeit, dazu eine Zusatzfrage zur Atombombe. Schreib deine Antwort ins Feld; Zeichnungen und Schaltpläne machst du auf ein Blatt Papier (mit Lineal!). Danach die Musterlösung ansehen und dich selbst einschätzen.",
+  qs:[
+  {t:"open", tag:"Beschreiben · Atommodell", q:"Beschreibe den Aufbau eines Atoms. Nenne die Teilchen und ihre Ladung. Erkläre dann, wann ein Körper neutral, positiv oder negativ geladen ist.", model:"<ul><li>Atom = Kern + Hülle.</li><li>Kern: Protonen (positiv) und Neutronen (ungeladen).</li><li>Hülle: Elektronen (negativ).</li><li>Neutral: gleich viele Protonen und Elektronen.</li><li>Negativ: Elektronenüberschuss (mehr Elektronen als Protonen).</li><li>Positiv: Elektronenmangel (weniger Elektronen als Protonen).</li><li>Nur Elektronen können den Körper wechseln, die Protonen bleiben im Kern.</li></ul>", grade:"2,0: Teilchen und Ladungen richtig, Überschuss/Mangel genannt. 1,7: zusätzlich sauber begründet. 1,3: alles drin UND der Hinweis, dass nur Elektronen wandern und Protonen im Kern bleiben."},
+  {t:"open", tag:"Zeichnen · Erklären", q:"a) Zeichne zwei Kugeln, die sich abstoßen, und zwei Kugeln, die sich anziehen. Zeichne die Ladungen ein. b) Ein Luftballon wird an einem Pulli gerieben und ist danach negativ geladen. Erkläre mit Elektronen, was passiert ist und warum Ballon und Pulli sich danach anziehen.", model:"<ul><li>a) Abstoßen: beide Kugeln mit mehr + als − ODER beide mit mehr − als +. Anziehen: eine Kugel mit mehr +, die andere mit mehr −. (Immer + UND − einzeichnen, nur in unterschiedlicher Anzahl.)</li><li>b) Beim Reiben gehen Elektronen vom Pulli auf den Ballon über.</li><li>Ballon: Elektronenüberschuss → negativ. Pulli: Elektronenmangel → positiv.</li><li>Ungleichnamige Ladungen ziehen sich an.</li></ul>", grade:"2,0: Zeichnungen stimmen, Elektronenübergang genannt. 1,7: Überschuss/Mangel richtig zugeordnet. 1,3: Zeichnung mit beiden Ladungsarten in richtiger Anzahl, Erklärung vollständig in Fachsprache."},
+  {t:"open", tag:"Erklären · Elektroskop", q:"Zeichne ein Elektroskop und beschrifte es. Erkläre, warum der Zeiger ausschlägt, wenn man den Teller mit einem negativ geladenen Stab berührt. Was zeigt das Elektroskop an, was nicht?", model:"<div class='fig'>"+ESKOP+"</div><ul><li>A Teller, B Isolierung, C Metallstab, D Zeiger, E Gehäuse.</li><li>Elektronen fließen vom Stab auf das Elektroskop und verteilen sich auf Teller, Metallstab und Zeiger.</li><li>Stab und Zeiger sind gleichnamig (negativ) geladen und stoßen sich ab → Ausschlag.</li><li>Die Isolierung verhindert, dass die Ladung ins Gehäuse abfließt.</li><li>Es zeigt, ob ein Körper geladen ist und wie stark (Größe des Ausschlags), aber nicht, ob positiv oder negativ.</li></ul>", grade:"2,0: Zeichnung mit den wichtigsten Teilen, Abstoßung als Grund genannt. 1,7: Erklärung mit Elektronen Schritt für Schritt. 1,3: zusätzlich Rolle der Isolierung und die Grenze (+/− nicht unterscheidbar) erklärt."},
+  {t:"open", tag:"Erklären · Influenz", q:"Erkläre die Influenz an einem Beispiel: Ein negativ geladener Stab wird einer ungeladenen Metallkugel genähert, ohne sie zu berühren. Fertige eine Skizze an. Was passiert, wenn man den Stab wieder entfernt?", model:"<div class='fig'>"+INFL_RICHTIG+"</div><ul><li>Influenz = Ladungstrennung in einem Leiter durch einen nahen geladenen Körper, ohne Berührung.</li><li>Die frei beweglichen Elektronen in der Kugel werden vom negativen Stab abgestoßen und wandern auf die abgewandte Seite.</li><li>Nahe Seite: Elektronenmangel (+). Ferne Seite: Elektronenüberschuss (−).</li><li>Insgesamt bleibt die Kugel neutral, es wurde nichts übertragen.</li><li>Stab weg: Die Elektronen verteilen sich wieder gleichmäßig.</li></ul>", grade:"2,0: Begriff erklärt, Skizze mit richtiger Seite. 1,7: Begründung mit Abstoßung der Elektronen. 1,3: zusätzlich „insgesamt neutral“ und was beim Entfernen passiert."},
+  {t:"open", tag:"Zeichnen · Schaltplan", q:"Zeichne den Schaltplan: eine Batterie, zwei Lampen L1 und L2, und zwei Schalter S1 und S2, sodass man jede Lampe einzeln ein- und ausschalten kann. Nenne drei Regeln, die du beim Zeichnen beachtet hast.", model:"<div class='fig'>"+C_LOES+"</div><ul><li>Lösung: Parallelschaltung. Jede Lampe hat ihren eigenen Zweig mit eigenem Schalter.</li><li>Regeln: Normsymbole · gerade Linien mit Lineal, nur waagrecht/senkrecht · Verbindungsstellen mit dickem Punkt · keine Bauteile in den Ecken · möglichst rechteckig.</li></ul>", grade:"2,0: Schaltung funktioniert, Symbole richtig. 1,7: sauber nach den Regeln, Knotenpunkte gesetzt. 1,3: perfekt gezeichnet UND erklärt, warum es eine Parallelschaltung sein muss (in Reihe würden beide Lampen gemeinsam aus- und angehen)."},
+  {t:"open", tag:"Vergleichen · Wasserkreislauf", q:"Vergleiche den elektrischen Stromkreis mit einem Wasserkreislauf. Ordne die Teile einander zu und nenne mindestens zwei Gemeinsamkeiten und zwei Unterschiede.", model:"<ul><li>Pumpe ↔ Batterie · Rohr ↔ Leitung · Wasserrad ↔ Lampe · Absperrhahn ↔ Schalter · Wasser ↔ Elektronen.</li><li>Gemeinsam: Antrieb durch Pumpe/Batterie; Fluss nur im geschlossenen Kreis; Wasser/Elektronen werden nicht verbraucht; der Verbraucher wird vom Strom angetrieben.</li><li>Unterschiede: Hahn offen = Wasser fließt, Schalter offen = kein Strom; aus einer offenen Leitung laufen keine Elektronen heraus; Elektronen sieht man nicht; die Leitungen sind immer schon voller Elektronen.</li></ul>", grade:"2,0: Zuordnung stimmt, je eine Gemeinsamkeit und ein Unterschied. 1,7: je zwei. 1,3: je zwei mit Begründung, inklusive dem Schalter-Hahn-Gegensatz."},
+  {t:"open", tag:"Nennen · Erklären", q:"a) Erkläre, warum Metalle den Strom leiten und Kunststoffe nicht. b) Nenne vier Wirkungen des elektrischen Stroms mit je einem Beispiel aus dem Alltag.", model:"<ul><li>a) Metalle haben frei bewegliche Elektronen zwischen den Atomrümpfen. Bei Kunststoff sind alle Elektronen fest an die Atome gebunden, es gibt keine freien Ladungsträger.</li><li>b) Wärmewirkung: Wasserkocher, Toaster · Lichtwirkung: Lampe, LED · magnetische Wirkung: Elektromagnet, Klingel, Motor · chemische Wirkung: Akku laden, Verchromen · Wirkung auf Lebewesen: Weidezaun, Herzschrittmacher.</li></ul>", grade:"2,0: freie Elektronen genannt, drei Wirkungen mit Beispiel. 1,7: vier Wirkungen, Isolator erklärt. 1,3: Begründung in Fachsprache, vier oder fünf Wirkungen mit passenden Beispielen."},
+  {t:"open", tag:"Zusatzaufgabe · Atombombe", q:"Zusatzfrage: Welche Atome werden in einer Atombombe gespalten? Erkläre, was dabei im Atomkern passiert, was das mit elektrischer Ladung zu tun hat und warum eine Atombombe so gefährlich ist.", model:"<ul><li><b>Welche Atome:</b> sehr schwere Atome, vor allem Uran-235 (92 Protonen im Kern) oder Plutonium-239 (94 Protonen).</li><li><b>Was passiert:</b> Ein Neutron trifft einen Urankern. Der Kern spaltet sich in zwei kleinere Kerne und gibt 2 bis 3 neue Neutronen ab. Diese spalten die nächsten Kerne: eine Kettenreaktion, die in Sekundenbruchteilen riesig wird.</li><li><b>Ladung 1:</b> Im Kern sitzen über 90 positiv geladene Protonen ganz dicht beieinander. Gleichnamige Ladungen stoßen sich ab! Nur die sehr starke Kernkraft hält sie zusammen. Wird der Kern gespalten, sind beide Bruchstücke positiv geladen und stoßen sich mit gewaltiger Kraft ab. Sie fliegen extrem schnell auseinander, daher kommt der größte Teil der Energie.</li><li><b>Ladung 2:</b> Man schießt Neutronen und keine Protonen auf den Kern, weil Neutronen ungeladen sind. Ein Proton würde vom positiven Kern abgestoßen.</li><li><b>Gefahr:</b> riesige Hitze (Feuerball) und Druckwelle zerstören eine ganze Stadt; radioaktive Strahlung und radioaktiver Staub (Fallout) machen Menschen noch Jahre später krank (z. B. Krebs). Beispiel: Hiroshima und Nagasaki 1945.</li></ul>", grade:"Zusatzpunkte: Uran oder Plutonium genannt, Kernspaltung und Kettenreaktion beschrieben, Gefahren genannt. Für die volle Punktzahl: die Verbindung zur Ladung erklärt (positive Bruchstücke stoßen sich ab, Neutronen sind ungeladen)."},
+  ]}
+];
+
+
+const LS="physik-quiz-v1";
+let state={};
+try{state=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){state={}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+let current=QUIZZES[0].id;
+try{const h=location.hash.slice(1); if(QUIZZES.some(q=>q.id===h)) current=h;}catch(e){}
+
+const $=(s,el=document)=>el.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.toLowerCase().replace(/[\u2019\u2018`´]/g,"'").replace(/[.,!?;:"]/g," ").replace(/\s+/g," ").trim();
+const L="ABCDEFGHIJ";
+
+function seededShuffle(arr,seed){const a=arr.map((v,i)=>i);let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function qState(qid,i){state[qid]=state[qid]||{};return state[qid][i]}
+function setQ(qid,i,v){state[qid]=state[qid]||{};state[qid][i]=v;save();renderTabs();renderScore()}
+
+function tally(quiz){
+  let done=0,ok=0,total=0;
+  quiz.qs.forEach((q,i)=>{ if(q.t==="open") return; total++; const s=(state[quiz.id]||{})[i]; if(s&&s.done){done++; if(s.ok) ok++;} });
+  return {done,ok,total};
+}
+function renderTabs(){
+  const nav=$("#tabs"); nav.innerHTML="";
+  QUIZZES.forEach(qz=>{
+    const b=document.createElement("button"); b.setAttribute("role","tab"); b.setAttribute("aria-selected",qz.id===current);
+    const t=tally(qz);
+    b.innerHTML=esc(qz.title)+(t.total?`<span class="s">${t.ok}/${t.total}</span>`:"");
+    b.onclick=()=>{current=qz.id;try{history.replaceState(null,"","#"+qz.id)}catch(e){};render();window.scrollTo({top:0})};
+    nav.appendChild(b);
+  });
+}
+function fb(el,ok,text,info){const d=document.createElement("div");d.className="fb "+(info?"info":ok?"ok":"no");d.innerHTML=(info?"":`<b class="v">${ok?"Richtig!":"Nicht ganz."}</b>`)+text;el.appendChild(d)}
+
+function renderQ(quiz,q,i){
+  const box=document.createElement("section"); box.className="q";
+  const n=quiz.qs.filter(x=>x.t!=="open").length;
+  box.innerHTML=`<div class="num">Aufgabe ${i+1}${q.tag?`<span class="tag">${esc(q.tag)}</span>`:""}</div><p class="qt">${esc(q.q)}</p>${q.svg?`<div class="fig">${q.svg}</div>`:""}`;
+  const s=qState(quiz.id,i)||{};
+  if(q.t==="mc"||q.t==="tf"){
+    const opts=q.t==="tf"?["richtig","falsch"]:q.o;
+    const correct=q.t==="tf"?(q.a?0:1):q.a;
+    const order=q.t==="tf"?[0,1]:seededShuffle(opts,i*7+quiz.id.length*13+3);
+    const wrap=document.createElement("div");wrap.className="opts";
+    order.forEach((oi,k)=>{
+      const b=document.createElement("button");b.className="opt";b.type="button";
+      b.innerHTML=`<span class="k">${q.t==="tf"?"":L[k]}</span><span>${esc(opts[oi])}</span>`;
+      if(s.done){b.disabled=true; if(oi===correct) b.classList.add("right"); else if(oi===s.pick) b.classList.add("wrong");}
+      b.onclick=()=>{setQ(quiz.id,i,{done:true,ok:oi===correct,pick:oi});rerender(box,quiz,q,i)};
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+    if(s.done) fb(box,s.ok,esc(q.ex));
+  }
+  else if(q.t==="multi"){
+    const order=seededShuffle(q.o,i*11+quiz.id.length*5+1);
+    const picked=new Set(s.picks||[]);
+    const wrap=document.createElement("div");wrap.className="opts";
+    order.forEach((oi,k)=>{
+      const b=document.createElement("button");b.className="opt";b.type="button";b.setAttribute("aria-pressed",picked.has(oi));
+      b.innerHTML=`<span class="k">${picked.has(oi)?"☑":"☐"}</span><span>${esc(q.o[oi])}</span>`;
+      if(s.done){b.disabled=true;const c=q.a.includes(oi); if(c) b.classList.add("right"); else if(picked.has(oi)) b.classList.add("wrong");}
+      else{ if(picked.has(oi)) b.classList.add("sel");
+        b.onclick=()=>{picked.has(oi)?picked.delete(oi):picked.add(oi);state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={picks:[...picked]};save();rerender(box,quiz,q,i)}; }
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+    if(!s.done){const r=document.createElement("div");r.className="row";const c=document.createElement("button");c.className="btn";c.textContent="Prüfen";c.disabled=!picked.size;
+      c.onclick=()=>{const ok=q.a.length===picked.size&&q.a.every(x=>picked.has(x));setQ(quiz.id,i,{done:true,ok,picks:[...picked]});rerender(box,quiz,q,i)};r.appendChild(c);box.appendChild(r);}
+    else fb(box,s.ok,(s.ok?"":"Grün markiert sind alle richtigen Antworten. ")+esc(q.ex));
+  }
+  else if(q.t==="fill"){
+    const r=document.createElement("div");r.className="row";
+    const inp=document.createElement("input");inp.type="text";inp.id=`f-${quiz.id}-${i}`;inp.placeholder="Antwort eintippen";inp.lang="de";inp.setAttribute("autocapitalize","off");inp.setAttribute("spellcheck","false");inp.value=s.val||"";inp.autocomplete="off";inp.disabled=!!s.done;
+    const c=document.createElement("button");c.className="btn";c.textContent="Prüfen";c.disabled=!!s.done;
+    const go=()=>{const v=inp.value; if(!v.trim()) return; const ok=q.acc.map(norm).includes(norm(v)); setQ(quiz.id,i,{done:true,ok,val:v}); rerender(box,quiz,q,i)};
+    c.onclick=go; inp.onkeydown=e=>{if(e.key==="Enter") go()};
+    r.append(inp,c);
+    if(!s.done){const h=document.createElement("button");h.className="btn ghost";h.textContent="Weiß ich nicht";h.onclick=()=>{setQ(quiz.id,i,{done:true,ok:false,val:""});rerender(box,quiz,q,i)};r.appendChild(h)}
+    box.appendChild(r);
+    if(s.done) fb(box,s.ok,esc(q.ex));
+  }
+  else if(q.t==="order"){
+    const order=seededShuffle(q.items,i*5+quiz.id.length*3+2);
+    const picks=s.picks||{};
+    order.forEach(oi=>{
+      const row=document.createElement("div");row.className="order-item";
+      const sel=document.createElement("select");sel.id=`o-${quiz.id}-${i}-${oi}`;sel.disabled=!!s.done;sel.setAttribute("aria-label","Position");
+      sel.innerHTML=`<option value="">–</option>`+q.items.map((_,k)=>`<option value="${k}">${k+1}</option>`).join("");
+      if(picks[oi]!==undefined) sel.value=picks[oi];
+      sel.onchange=()=>{const p={...(qState(quiz.id,i)||{}).picks};p[oi]=sel.value===""?undefined:+sel.value;state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={picks:p};save();rerender(box,quiz,q,i)};
+      const sp=document.createElement("span");sp.textContent=q.items[oi];
+      if(s.done){sp.style.color=picks[oi]===oi?"var(--ok)":"var(--bad)"}
+      row.append(sel,sp);box.appendChild(row);
+    });
+    if(!s.done){const r=document.createElement("div");r.className="row";const c=document.createElement("button");c.className="btn";c.textContent="Prüfen";
+      c.disabled=q.items.some((_,k)=>picks[k]===undefined);
+      c.onclick=()=>{const ok=q.items.every((_,k)=>picks[k]===k);setQ(quiz.id,i,{done:true,ok,picks});rerender(box,quiz,q,i)};r.appendChild(c);box.appendChild(r);}
+    else fb(box,s.ok,"Richtige Reihenfolge:<ol style='margin:.3rem 0;padding-left:1.3rem'>"+q.items.map(x=>`<li>${esc(x)}</li>`).join("")+"</ol>"+esc(q.ex));
+  }
+  else if(q.t==="build"){
+    const picks={...(s.picks||{})};
+    const fig=document.createElement("div");fig.className="fig";fig.innerHTML=buildSVG(picks);box.appendChild(fig);
+    const grid=document.createElement("div");grid.className="slots";
+    SLOTS.forEach((_,k)=>{const lab=document.createElement("label");lab.textContent="Platz "+(k+1)+" ";
+      const sel=document.createElement("select");sel.id=`b-${quiz.id}-${i}-${k}`;sel.disabled=!!s.done;
+      PARTS.forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;if((picks[k]||"W")===v)o.selected=true;sel.appendChild(o)});
+      sel.onchange=()=>{const cur=qState(quiz.id,i)||{};const p={...(cur.picks||{})};p[k]=sel.value;state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={picks:p};save();rerender(box,quiz,q,i)};
+      lab.appendChild(sel);grid.appendChild(lab)});
+    box.appendChild(grid);
+    if(!s.done){const r=document.createElement("div");r.className="row";const c=document.createElement("button");c.className="btn";c.textContent="Prüfen";
+      c.onclick=()=>{const[ok]=q.check(picks);setQ(quiz.id,i,{done:true,ok,picks});rerender(box,quiz,q,i)};r.appendChild(c);box.appendChild(r);}
+    else{const[ok,msg]=q.check(picks);fb(box,ok,esc(msg));}
+  }
+  else if(q.t==="open"){
+    const ta=document.createElement("textarea");ta.id=`t-${quiz.id}-${i}`;ta.lang="de";ta.placeholder="Deine Antwort in ganzen Sätzen (Zeichnungen auf Papier)";ta.value=s.val||"";
+    ta.oninput=()=>{state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={...(state[quiz.id][i]||{}),val:ta.value};save()};
+    box.appendChild(ta);
+    const r=document.createElement("div");r.className="row";const c=document.createElement("button");c.className="btn"+(s.shown?" ghost":"");c.textContent=s.shown?"Musterlösung ausblenden":"Musterlösung zeigen";
+    c.onclick=()=>{const cur=qState(quiz.id,i)||{};state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={...cur,val:ta.value,shown:!cur.shown};save();rerender(box,quiz,q,i)};
+    r.appendChild(c);box.appendChild(r);
+    if(s.shown){
+      const d=document.createElement("div");d.className="fb info model";d.innerHTML=`<b class="v">Musterlösung</b>${q.model}<div class="grade">${esc(q.grade)}</div>`;
+      const sr=document.createElement("div");sr.className="selfrate";sr.innerHTML=`<span style="color:var(--muted);font-size:.85rem;align-self:center">Meine Antwort war:</span>`;
+      ["fast alles drin","das Wichtigste drin","große Lücken"].forEach(lbl=>{const b=document.createElement("button");b.textContent=lbl;if(s.self===lbl)b.classList.add("on");
+        b.onclick=()=>{const cur=qState(quiz.id,i)||{};state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={...cur,self:lbl};save();rerender(box,quiz,q,i)};sr.appendChild(b)});
+      d.appendChild(sr);box.appendChild(d);
+    }
+  }
+  return box;
+}
+function rerender(box,quiz,q,i){box.replaceWith(renderQ(quiz,q,i));}
+
+function gradeHint(p){
+  if(p>=92) return "Sehr gut, das entspricht etwa dem Niveau einer 1,3 oder besser.";
+  if(p>=85) return "Gut dabei, etwa 1,7-Niveau. Lies die Erklärungen der falschen Antworten noch einmal.";
+  if(p>=78) return "Etwa 2,0-Niveau. Wiederhole die falschen Aufgaben morgen noch einmal.";
+  return "Hier lohnt sich Wiederholen: Erklärungen lesen, dann die Runde zurücksetzen und neu starten.";
+}
+function renderScore(){
+  const quiz=QUIZZES.find(q=>q.id===current); const el=$("#score"); el.innerHTML="";
+  const box=document.createElement("div");box.className="score";
+  if(quiz.id==="probe"){
+    const n=quiz.qs.length; const shown=quiz.qs.filter((_,i)=>(qState(quiz.id,i)||{}).self).length;
+    box.innerHTML=`<span class="big">${shown}/${n}</span><span>Aufgaben selbst bewertet</span><span class="hint">Tipp für Eltern: Lasst Leo das Elektroskop oder die Influenz frei und laut erklären und dabei eine Skizze machen, ohne Zettel. Und gebt ihm einen selbst gezeichneten Schaltplan: Er soll mit dem Finger zeigen, welche Lampen leuchten. Wer das sicher kann, schafft die 1,3.</span>`;
+  } else {
+    const t=tally(quiz); const p=t.done?Math.round(t.ok/t.total*100):0;
+    box.innerHTML=`<span class="big">${t.ok}/${t.total}</span><span>richtig · ${t.done} von ${t.total} beantwortet</span>`+(t.done===t.total?`<span class="hint">${p} %: ${gradeHint(p)}</span>`:`<span class="hint">Beantworte alle Aufgaben, dann gibt es eine Einschätzung.</span>`);
+  }
+  const r=document.createElement("button");r.className="btn ghost";r.textContent="Runde zurücksetzen";r.style.marginLeft="auto";
+  r.onclick=()=>{delete state[quiz.id];save();render()};box.appendChild(r);
+  el.appendChild(box);
+}
+function render(){
+  renderTabs();
+  const quiz=QUIZZES.find(q=>q.id===current); const p=$("#panel"); p.innerHTML="";
+  const h=document.createElement("h2");h.textContent=quiz.title.replace(/^\d · /,"");p.appendChild(h);
+  const intro=document.createElement("p");intro.className="intro";intro.textContent=quiz.intro;p.appendChild(intro);
+  if(quiz.rule){const r=document.createElement("div");r.className="fb info rule";r.innerHTML="<b class=\"v\">Merkkasten</b>"+quiz.rule;r.style.margin="0 0 1.2rem";p.appendChild(r);}
+  quiz.qs.forEach((q,i)=>p.appendChild(renderQ(quiz,q,i)));
+  renderScore();
+}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(QUIZZES.some(q=>q.id===h)){current=h;render()}});
+render();
+</script>
+
+</body>
+</html>
